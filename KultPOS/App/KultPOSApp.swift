@@ -10,22 +10,34 @@ import SwiftData
 
 @main
 struct KultPOSApp: App {
+    @State private var appState = AppState()
+    
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            FreeValueEntry.self,
+            TransactionLog.self,
+            TransactionItem.self
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
+        
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])
         } catch {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
-
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationStack(path: $appState.navigationPath) {
+                BoothSelectionView()
+                    .navigationDestination(for: Destination.self) { destination in
+                        switch destination {
+                        case .productSelection: ProductSelectionView()
+                        }
+                    }
+            }
+            .environment(appState)
         }
         .modelContainer(sharedModelContainer)
     }

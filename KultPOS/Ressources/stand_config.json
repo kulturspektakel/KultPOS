@@ -1,0 +1,37 @@
+[
+    {
+        "stand": "Grill",
+        "items": [
+            {
+                "name": "Wurstsemmel",
+                "preis": 4.5,
+                "emoji": ""
+            },
+            {
+                "name": "Halsgrat",
+                "preis": 6.5,
+                "emoji": ""
+            }
+        ]
+    },
+    {
+        "stand": "Bar",
+        "items": [
+            {
+                "name": "Helles",
+                "preis": 4.5,
+                "emoji": ""
+            },
+            {
+                "name": "Wasser",
+                "preis": 3,
+                "emoji": ""
+            },
+            {
+                "name": "Spezi",
+                "preis": 4,
+                "emoji": ""
+            }
+        ]
+    }
+]
