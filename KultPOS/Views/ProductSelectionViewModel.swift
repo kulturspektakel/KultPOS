@@ -25,8 +25,8 @@ class ProductSelectionViewModel {
         cartItems.reduce(0) { $0 + $1.quantity }
     }
     
-    func loadProducts(for boothType: BoothType) {
-        products = StandConfigService.items(forStand: boothType.standName)
+    func loadProducts(for standName: String) {
+        products = StandConfigService.items(forStand: standName)
     }
 
     func addToCart(_ product: StandItem) {

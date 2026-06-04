@@ -13,24 +13,13 @@ enum Destination: Hashable {
     case checkout
 }
 
-enum BoothType: Hashable {
-    case bar
-    case grill
-    case burger
-    case craftBeer
-
-    var standName: String {
-        switch self {
-        case .bar: "Bar"
-        case .grill: "Grill"
-        case .burger: "Burger"
-        case .craftBeer: "Craft Beer"
-        }
-    }
-}
-
 @Observable
 class AppState {
-    var selectedBooth: BoothType?
+    var selectedBooth: String?
     var navigationPath = NavigationPath()
+    var stands: [StandConfig] = []
+
+    func loadStands() {
+        stands = StandConfigService.loadStands()
+    }
 }

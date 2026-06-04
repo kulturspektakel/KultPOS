@@ -1,36 +1,141 @@
 [
     {
         "stand": "Grill",
+        "emoji": "🔥",
         "items": [
             {
                 "name": "Wurstsemmel",
                 "price": 4.5,
-                "emoji": ""
+                "emoji": "🌭"
             },
             {
                 "name": "Halsgrat",
                 "price": 6.5,
-                "emoji": ""
+                "emoji": "🥩"
+            },
+            {
+                "name": "Steckerlfisch",
+                "price": 7.0,
+                "emoji": "🐟"
+            },
+            {
+                "name": "Grillkäse",
+                "price": 5.0,
+                "emoji": "🧀"
             }
         ]
     },
     {
         "stand": "Bar",
+        "emoji": "🍺",
         "items": [
             {
                 "name": "Helles",
                 "price": 4.5,
-                "emoji": ""
+                "emoji": "🍺"
             },
             {
                 "name": "Wasser",
-                "price": 3,
-                "emoji": ""
+                "price": 3.0,
+                "emoji": "💧"
             },
             {
                 "name": "Spezi",
-                "price": 4,
-                "emoji": ""
+                "price": 4.0,
+                "emoji": "🥤"
+            },
+            {
+                "name": "Radler",
+                "price": 4.5,
+                "emoji": "🍋"
+            },
+            {
+                "name": "Weißbier",
+                "price": 5.0,
+                "emoji": "🍻"
+            }
+        ]
+    },
+    {
+        "stand": "Burger",
+        "emoji": "🍔",
+        "items": [
+            {
+                "name": "Classic Burger",
+                "price": 8.0,
+                "emoji": "🍔"
+            },
+            {
+                "name": "Cheeseburger",
+                "price": 8.5,
+                "emoji": "🧀"
+            },
+            {
+                "name": "Veggie Burger",
+                "price": 7.5,
+                "emoji": "🥬"
+            },
+            {
+                "name": "Pommes",
+                "price": 4.0,
+                "emoji": "🍟"
+            }
+        ]
+    },
+    {
+        "stand": "Cocktails",
+        "emoji": "🍹",
+        "items": [
+            {
+                "name": "Aperol Spritz",
+                "price": 7.0,
+                "emoji": "🍊"
+            },
+            {
+                "name": "Hugo",
+                "price": 7.0,
+                "emoji": "🌿"
+            },
+            {
+                "name": "Gin Tonic",
+                "price": 8.0,
+                "emoji": "🍸"
+            },
+            {
+                "name": "Alkoholfreier Cocktail",
+                "price": 5.5,
+                "emoji": "🧃"
+            },
+            {
+                "name": "Prosecco",
+                "price": 5.0,
+                "emoji": "🥂"
+            }
+        ]
+    },
+    {
+        "stand": "Kaffee & Kuchen",
+        "emoji": "☕",
+        "items": [
+            {
+                "name": "Kaffee",
+                "price": 3.0,
+                "emoji": "☕"
+            },
+            {
+                "name": "Cappuccino",
+                "price": 3.5,
+                "emoji": "🤎"
+            },
+            {
+                "name": "Kuchen",
+                "price": 3.5,
+                "emoji": "🍰"
+            },
+            {
+                "name": "Waffel",
+                "price": 4.0,
+                "emoji": "🧇"
             }
         ]
     }

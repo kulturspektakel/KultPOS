@@ -30,12 +30,12 @@ struct ProductSelectionView: View {
             }
         }
         .background(Color(.systemGray6))
-        .navigationTitle(appState.selectedBooth?.standName ?? "Produkte")
+        .navigationTitle(appState.selectedBooth ?? "Produkte")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.visible, for: .navigationBar)
         .onAppear {
-            if let booth = appState.selectedBooth {
-                viewModel.loadProducts(for: booth)
+            if let standName = appState.selectedBooth {
+                viewModel.loadProducts(for: standName)
             }
         }
     }
@@ -58,7 +58,7 @@ struct ProductSelectionView: View {
 
 #Preview {
     let appState = AppState()
-    appState.selectedBooth = .grill
+    appState.selectedBooth = "Grill"
 
     return NavigationStack {
         ProductSelectionView()
