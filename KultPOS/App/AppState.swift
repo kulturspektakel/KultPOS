@@ -10,6 +10,7 @@ import SwiftUI
 
 enum Destination: Hashable {
     case productSelection
+    case checkout
 }
 
 enum BoothType: Hashable {
@@ -17,6 +18,15 @@ enum BoothType: Hashable {
     case grill
     case burger
     case craftBeer
+
+    var standName: String {
+        switch self {
+        case .bar: "Bar"
+        case .grill: "Grill"
+        case .burger: "Burger"
+        case .craftBeer: "Craft Beer"
+        }
+    }
 }
 
 @Observable

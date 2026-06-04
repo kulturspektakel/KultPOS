@@ -11,20 +11,20 @@ struct BoothSelectionView: View {
     @Environment(AppState.self) private var appState
 
     var body: some View {
-            HStack {
-                Button(action: {
-                    appState.selectedBooth = .bar
-                    appState.navigationPath.append(Destination.productSelection)
-                }) {
-                    Text("Bar")
-                }
-                Button(action: {
-                    appState.selectedBooth = .grill
-                    appState.navigationPath.append(Destination.productSelection)
-                }) {
-                    Text("Grill")
-                }
+        HStack {
+            Button(action: {
+                appState.selectedBooth = .bar
+                appState.navigationPath.append(Destination.productSelection)
+            }) {
+                Text("Bar")
             }
+            Button(action: {
+                appState.selectedBooth = .grill
+                appState.navigationPath.append(Destination.productSelection)
+            }) {
+                Text("Grill")
+            }
+        }
     }
 }
 

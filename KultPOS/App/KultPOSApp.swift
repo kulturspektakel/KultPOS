@@ -33,7 +33,10 @@ struct KultPOSApp: App {
                 BoothSelectionView()
                     .navigationDestination(for: Destination.self) { destination in
                         switch destination {
-                        case .productSelection: ProductSelectionView()
+                        case .productSelection:
+                            ProductSelectionView()
+                        case .checkout:
+                            CheckoutView()
                         }
                     }
             }
