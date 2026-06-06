@@ -13,6 +13,7 @@ enum Destination: Hashable {
     case checkout
 }
 
+@MainActor
 @Observable
 class AppState {
     var selectedBooth: String?

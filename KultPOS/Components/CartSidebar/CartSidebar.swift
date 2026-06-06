@@ -46,7 +46,7 @@ struct CartSidebar: View {
         }
         .background(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(.white)
+                .fill(Color(.systemBackground))
                 .shadow(color: .black.opacity(0.08), radius: 12, x: -2, y: 0)
         )
     }    

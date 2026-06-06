@@ -9,10 +9,10 @@ import Foundation
 import SwiftData
 
 @Model class FreeValueEntry {
-    var amount: Float           // can be negative
+    var amount: Double
     var reason: String
     
-    init(amount: Float, reason: String) {
+    init(amount: Double, reason: String) {
         self.amount = amount
         self.reason = reason
     }

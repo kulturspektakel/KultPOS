@@ -11,51 +11,40 @@ struct ProductGridItem: View {
     let item: StandItem
     let onTap: () -> Void
 
-    @State private var isPressed = false
-
     var body: some View {
-        Button(action: {
-            withAnimation(.spring(response: 0.25, dampingFraction: 0.5)) {
-                isPressed = true
-            }
-            onTap()
-            isPressed = false
-        }) {
-            VStack(spacing: 8) {
+        Button(action: onTap) {
+            VStack {
                 Text(item.emoji)
                     .font(.system(size: 36))
                     .frame(height: 40)
 
                 Text(item.name)
-                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                    .font(.subheadline.bold())
                     .foregroundStyle(.primary)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
 
-                Text(Utilities.formattedPrice(item.price))
-                    .font(.system(size: 15, weight: .bold, design: .rounded))
-                    .foregroundStyle(item.accentColor)
+                Text(item.price.formattedAsPrice)
+                    .font(.subheadline.bold())
+                    .foregroundStyle(item.name.accentHueColor)
             }
             .frame(maxWidth: .infinity, minHeight: 110)
-            .padding(.vertical, 12)
+            .padding(.vertical)
             .padding(.horizontal, 8)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(item.pastelColor)
+                    .fill(item.name.pastelColor)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(item.accentColor.opacity(0.3), lineWidth: 1.5)
+                    .strokeBorder(item.name.accentHueColor.opacity(0.3), lineWidth: 1.5)
             )
-            .scaleEffect(isPressed ? 0.92 : 1.0)
-            .shadow(color: item.accentColor.opacity(0.15), radius: isPressed ? 2 : 6, y: isPressed ? 1 : 3)
+            .shadow(color: item.name.accentHueColor.opacity(0.15), radius: 6, y: 3)
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel("\(item.name), \(Utilities.formattedPrice(item.price))")
+        .buttonStyle(BounceButtonStyle(scaleFactor: 0.92))
+        .accessibilityLabel("\(item.name), \(item.price.formattedAsPrice)")
     }
 }
-
-
 
 #Preview {
     let sampleItem = StandItem(name: "Wurstsemmel", price: 4.5, emoji: "🌭")

@@ -11,45 +11,25 @@ struct BoothCard: View {
     let stand: StandConfig
     let onSelect: () -> Void
 
-    @State private var isPressed = false
-
     var body: some View {
-        Button(action: {
-            withAnimation(.spring(response: 0.25, dampingFraction: 0.6)) {
-                isPressed = true
-            }
-            onSelect()
-
-            Task {
-                try? await Task.sleep(for: .milliseconds(200))
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                    isPressed = false
-                }
-            }
-        }) {
-            VStack(spacing: 16) {
+        Button(action: onSelect) {
+            VStack {
                 Spacer()
 
-                // Stand Emoji
                 Text(stand.emoji)
                     .font(.system(size: 64))
                     .shadow(color: .black.opacity(0.1), radius: 4, y: 2)
 
-                // Stand Name
                 Text(stand.stand)
-                    .font(.system(size: 24, weight: .bold, design: .rounded))
+                    .font(.title2.bold())
                     .foregroundStyle(.white)
 
-                // Item Count
                 Text("\(stand.items.count) Produkte")
-                    .font(.system(size: 15, weight: .medium, design: .rounded))
+                    .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.8))
-                    .padding(.horizontal, 14)
+                    .padding(.horizontal)
                     .padding(.vertical, 6)
-                    .background(
-                        Capsule()
-                            .fill(.white.opacity(0.2))
-                    )
+                    .background(.white.opacity(0.2), in: .capsule)
 
                 Spacer()
             }
@@ -58,7 +38,7 @@ struct BoothCard: View {
                 RoundedRectangle(cornerRadius: 24, style: .continuous)
                     .fill(
                         LinearGradient(
-                            colors: stand.gradientColors,
+                            colors: stand.stand.gradientColors,
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
@@ -68,14 +48,9 @@ struct BoothCard: View {
                 RoundedRectangle(cornerRadius: 24, style: .continuous)
                     .strokeBorder(.white.opacity(0.3), lineWidth: 1)
             )
-            .shadow(
-                color: stand.accentColor.opacity(isPressed ? 0.1 : 0.25),
-                radius: isPressed ? 6 : 16,
-                y: isPressed ? 2 : 8
-            )
-            .scaleEffect(isPressed ? 0.95 : 1.0)
+            .shadow(color: stand.stand.deepAccentColor.opacity(0.25), radius: 16, y: 8)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(BounceButtonStyle())
         .accessibilityLabel("\(stand.stand), \(stand.items.count) Produkte")
     }
 }
@@ -93,5 +68,4 @@ struct BoothCard: View {
     )
     return BoothCard(stand: sampleStand, onSelect: {})
         .padding(40)
-        .background(Color(.systemGray6))
 }

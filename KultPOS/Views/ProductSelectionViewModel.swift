@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 
+@MainActor
 @Observable
 class ProductSelectionViewModel {
     var cartItems: [CartEntry] = []

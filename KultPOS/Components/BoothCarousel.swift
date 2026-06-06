@@ -9,7 +9,7 @@ import SwiftUI
 
 struct BoothCarousel: View {
     @Environment(AppState.self) private var appState
-    
+
     var body: some View {
         ScrollView(.horizontal) {
             LazyHStack(spacing: 20) {
@@ -27,29 +27,6 @@ struct BoothCarousel: View {
         .scrollIndicators(.hidden)
         .defaultScrollAnchor(.leading)
     }
-}
-
-extension BoothCarousel {
-    var emptyStateView: some View {
-        VStack(spacing: 16) {
-            Spacer()
-
-            Image(systemName: "storefront")
-                .font(.system(size: 48))
-                .foregroundStyle(.tertiary)
-
-            Text("Keine Stände konfiguriert")
-                .font(.system(size: 18, weight: .medium, design: .rounded))
-                .foregroundStyle(.secondary)
-
-            Text("Überprüfe die stand_config.json")
-                .font(.system(size: 14, design: .rounded))
-                .foregroundStyle(.tertiary)
-
-            Spacer()
-        }
-    }
-
 }
 
 #Preview {
