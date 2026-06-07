@@ -20,6 +20,7 @@ struct ProductSelectionView: View {
 
             CartSidebar(viewModel: viewModel) {
                 appState.checkoutTotal = viewModel.total
+                appState.checkoutCartItems = viewModel.cartItems
                 appState.clearCart = viewModel.clearCart
                 appState.navigationPath.append(Destination.checkout)
             }

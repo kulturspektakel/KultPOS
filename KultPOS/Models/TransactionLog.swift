@@ -14,12 +14,21 @@ import UIKit
     var deviceID: String
     var standID: String
     var timestamp: Date
-    var items: [TransactionItem]
-    var freeValueEntries: [FreeValueEntry]
+    @Relationship(deleteRule: .cascade, inverse: \TransactionItem.log)
+    var items: [TransactionItem]?
+    var freeValueEntries: [String]
     var total: Double
     var paymentMethod: PaymentMethod
 
-    init(id: UUID, standID: String, timestamp: Date, items: [TransactionItem], freeValueEntries: [FreeValueEntry], total: Double, paymentMethod: PaymentMethod) {
+    init(
+        id: UUID = UUID(),
+        standID: String,
+        timestamp: Date = .now,
+        items: [TransactionItem] = [],
+        freeValueEntries: [String] = [],
+        total: Double,
+        paymentMethod: PaymentMethod
+    ) {
         self.id = id
         self.deviceID = UIDevice.current.identifierForVendor?.uuidString ?? "No device ID"
         self.standID = standID

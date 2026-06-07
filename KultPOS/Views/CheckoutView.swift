@@ -5,10 +5,12 @@
 //  Created by Gabriel Knoll on 26.05.26.
 //
 
+import SwiftData
 import SwiftUI
 
 struct CheckoutView: View {
     @Environment(AppState.self) private var appState
+    @Environment(\.modelContext) private var modelContext
     @State private var viewModel = CheckoutViewModel()
 
     var body: some View {
@@ -19,7 +21,14 @@ struct CheckoutView: View {
 
             Spacer()
 
-            PaymentButtons(viewModel: viewModel)
+            PaymentButtons(
+                viewModel: viewModel,
+                onCardPayment: {
+                    logTransaction(paymentMethod: .sumup)
+                    appState.clearCart()
+                    appState.navigationPath.removeLast()
+                }
+            )
 
             Spacer()
         }
@@ -34,6 +43,7 @@ struct CheckoutView: View {
                 viewModel: viewModel,
                 onConfirm: {
                     viewModel.showCashOverlay = false
+                    logTransaction(paymentMethod: .cash)
                     appState.clearCart()
                     appState.navigationPath.removeLast()
                 }
@@ -42,6 +52,29 @@ struct CheckoutView: View {
         .onAppear {
             viewModel.total = appState.checkoutTotal
         }
+    }
+
+    // MARK: - Logging
+
+    /// Creates a `TransactionLog` with structured line items and persists it via SwiftData.
+    private func logTransaction(paymentMethod: PaymentMethod) {
+        let items = appState.checkoutCartItems.map { entry in
+            TransactionItem(
+                productID: entry.id,
+                productName: entry.productName,
+                unitPrice: entry.unitPrice,
+                quantity: entry.quantity
+            )
+        }
+
+        let log = TransactionLog(
+            standID: appState.selectedBooth ?? "Unknown",
+            items: items,
+            total: appState.checkoutTotal,
+            paymentMethod: paymentMethod
+        )
+
+        modelContext.insert(log)
     }
 }
 

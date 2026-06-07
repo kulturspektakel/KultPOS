@@ -13,12 +13,12 @@ import SwiftData
     var productName: String
     var unitPrice: Double
     var quantity: Int
-    
+    var log: TransactionLog?
+
     init(productID: String, productName: String, unitPrice: Double, quantity: Int) {
         self.productID = productID
         self.productName = productName
         self.unitPrice = unitPrice
         self.quantity = quantity
     }
-
 }

@@ -10,6 +10,7 @@ import SwiftUI
 /// Two large buttons for selecting the payment method.
 struct PaymentButtons: View {
     @Bindable var viewModel: CheckoutViewModel
+    let onCardPayment: () -> Void
 
     var body: some View {
         HStack {
@@ -24,10 +25,9 @@ struct PaymentButtons: View {
             PaymentMethodButton(
                 title: "Kartenzahlung",
                 systemImage: "creditcard",
-                color: .blue
-            ) {
-                // Card payment — to be implemented later
-            }
+                color: .blue,
+                action: onCardPayment
+            )
         }
         .padding(.horizontal)
     }

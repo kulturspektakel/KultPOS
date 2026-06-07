@@ -23,7 +23,22 @@ struct KultPOSApp: App {
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])
         } catch {
-            fatalError("Could not create ModelContainer: \(error)")
+            // Schema migration failed — delete the incompatible store and retry.
+//            let storeURL = modelConfiguration.url
+//            let related = [
+//                storeURL,
+//                storeURL.appendingPathExtension("wal"),
+//                storeURL.appendingPathExtension("shm")
+//            ]
+//            for url in related {
+//                try? FileManager.default.removeItem(at: url)
+//            }
+
+            do {
+                return try ModelContainer(for: schema, configurations: [modelConfiguration])
+            } catch {
+                fatalError("Could not create ModelContainer: \(error)")
+            }
         }
     }()
     
@@ -43,5 +58,15 @@ struct KultPOSApp: App {
             .environment(appState)
         }
         .modelContainer(sharedModelContainer)
+    }
+}
+
+extension ModelContext {
+    var sqliteCommand: String {
+        if let url = container.configurations.first?.url.path(percentEncoded: false) {
+            "sqlite3 \"\(url)\""
+        } else {
+            "No SQLite database found."
+        }
     }
 }
