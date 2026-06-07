@@ -19,6 +19,8 @@ class AppState {
     var selectedBooth: String?
     var navigationPath = NavigationPath()
     var stands: [StandConfig] = []
+    var checkoutTotal: Double = 0
+    var clearCart: () -> Void = { }
 
     func loadStands() {
         stands = StandConfigService.loadStands()
