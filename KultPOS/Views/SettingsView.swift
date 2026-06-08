@@ -12,6 +12,7 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \TransactionLog.timestamp, order: .reverse) private var logs: [TransactionLog]
+    @State private var sumUpService = SumUpService()
 
     /// The URL of the SwiftData SQLite store file.
     private var databaseURL: URL? {
@@ -21,6 +22,17 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("SumUp") {
+                    if sumUpService.isLoggedIn {
+                        Label("Angemeldet", systemImage: "checkmark.circle.fill")
+                            .foregroundStyle(.green)
+                    } else {
+                        Button("Anmelden", systemImage: "person.crop.circle") {
+                            sumUpService.presentLogin()
+                        }
+                    }
+                }
+
                 Section("Datenbank") {
                     if let url = databaseURL {
                         ShareLink(

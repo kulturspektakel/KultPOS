@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import SumUpSDK
 
 @main
 struct KultPOSApp: App {
@@ -56,6 +57,9 @@ struct KultPOSApp: App {
                     }
             }
             .environment(appState)
+            .onAppear {
+                SumUpSDK.setup(affiliateKey: "REMOVED-AFFILIATE-KEY")
+            }
         }
         .modelContainer(sharedModelContainer)
     }

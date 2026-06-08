@@ -6,7 +6,27 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		C00E0D9E2FD7507900C7F169 /* SumUpSDK.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00E0D9D2FD7507900C7F169 /* SumUpSDK.xcframework */; };
+		C00E0D9F2FD7507900C7F169 /* SumUpSDK.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = C00E0D9D2FD7507900C7F169 /* SumUpSDK.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C00E0DA02FD7507900C7F169 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				C00E0D9F2FD7507900C7F169 /* SumUpSDK.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		C00E0D9D2FD7507900C7F169 /* SumUpSDK.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = SumUpSDK.xcframework; path = "../../Library/Developer/Xcode/DerivedData/KultPOS-esguentxqihaieckxtkqjmjfmumk/SourcePackages/checkouts/sumup-ios-sdk/SumUpSDK.xcframework"; sourceTree = "<group>"; };
 		C0E22C9E2FC649CD00972C8D /* KultPOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KultPOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -23,16 +43,26 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C00E0D9E2FD7507900C7F169 /* SumUpSDK.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C00E0D9C2FD7507900C7F169 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C00E0D9D2FD7507900C7F169 /* SumUpSDK.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		C0E22C952FC649CD00972C8D = {
 			isa = PBXGroup;
 			children = (
 				C0E22CA02FC649CD00972C8D /* KultPOS */,
+				C00E0D9C2FD7507900C7F169 /* Frameworks */,
 				C0E22C9F2FC649CD00972C8D /* Products */,
 			);
 			sourceTree = "<group>";
@@ -55,6 +85,7 @@
 				C0E22C9A2FC649CD00972C8D /* Sources */,
 				C0E22C9B2FC649CD00972C8D /* Frameworks */,
 				C0E22C9C2FC649CD00972C8D /* Resources */,
+				C00E0DA02FD7507900C7F169 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -94,6 +125,9 @@
 			);
 			mainGroup = C0E22C952FC649CD00972C8D;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C00E0D9B2FD7505200C7F169 /* XCRemoteSwiftPackageReference "sumup-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C0E22C9F2FC649CD00972C8D /* Products */;
 			projectDirPath = "";
@@ -256,6 +290,8 @@
 				DEVELOPMENT_TEAM = TP5UPDPNZY;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Bluetooth wird für SumUp benötigt und muss zwangsläufig akzeptiert werden.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Der Standort wird für SumUp benötigt und muss zwangsläufig akzeptiert werden.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -292,6 +328,8 @@
 				DEVELOPMENT_TEAM = TP5UPDPNZY;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Bluetooth wird für SumUp benötigt und muss zwangsläufig akzeptiert werden.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Der Standort wird für SumUp benötigt und muss zwangsläufig akzeptiert werden.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -340,6 +378,17 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C00E0D9B2FD7505200C7F169 /* XCRemoteSwiftPackageReference "sumup-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sumup/sumup-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
 	};
 	rootObject = C0E22C962FC649CD00972C8D /* Project object */;
 }
