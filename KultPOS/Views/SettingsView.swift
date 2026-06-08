@@ -10,14 +10,61 @@ import SwiftData
 
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+    @Query(sort: \TransactionLog.timestamp, order: .reverse) private var logs: [TransactionLog]
+
+    /// The URL of the SwiftData SQLite store file.
+    private var databaseURL: URL? {
+        modelContext.container.configurations.first?.url
+    }
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-            .onAppear {
-                print(modelContext.sqliteCommand)
+        NavigationStack {
+            List {
+                Section("Datenbank") {
+                    if let url = databaseURL {
+                        ShareLink(
+                            item: url,
+                            preview: SharePreview("KultPOS Datenbank")
+                        ) {
+                            Label("Datenbank exportieren", systemImage: "square.and.arrow.up")
+                        }
+                    }
+                }
+
+                Section("Transaktionsprotokoll (\(logs.count))") {
+                    if logs.isEmpty {
+                        Text("Keine Transaktionen vorhanden")
+                            .foregroundStyle(.secondary)
+                            .font(.subheadline)
+                    } else {
+                        ForEach(logs.enumerated(), id: \.element.id) { index, log in
+                            TransactionLogRow(
+                                logID: logs.count - index,
+                                log: log
+                            )
+                        }
+                    }
+                }
             }
+            .navigationTitle("Einstellungen")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Fertig") {
+                        dismiss()
+                    }
+                }
+            }
+            .onAppear {
+                // Flush pending writes so the exported database is up to date.
+                try? modelContext.save()
+            }
+        }
     }
 }
 
 #Preview {
     SettingsView()
+        .modelContainer(for: TransactionLog.self, inMemory: true)
 }
