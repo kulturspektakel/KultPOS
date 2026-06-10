@@ -27,7 +27,9 @@ class ProductSelectionViewModel {
     }
     
     func loadProducts(for standName: String) {
-        products = StandConfigService.items(forStand: standName)
+        // Append the shared deposit items so they appear in every stand's
+        // selection, regardless of what stand_config.json contains.
+        products = StandConfigService.items(forStand: standName) + StandItem.depositItems
     }
 
     func addToCart(_ product: StandItem) {
