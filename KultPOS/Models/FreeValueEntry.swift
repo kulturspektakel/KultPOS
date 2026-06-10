@@ -11,7 +11,8 @@ import SwiftData
 @Model class FreeValueEntry {
     var amount: Double
     var reason: String
-    
+    var log: TransactionLog?
+
     init(amount: Double, reason: String) {
         self.amount = amount
         self.reason = reason

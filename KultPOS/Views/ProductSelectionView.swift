@@ -10,6 +10,7 @@ import SwiftUI
 struct ProductSelectionView: View {
     @Environment(AppState.self) private var appState
     @State private var viewModel = ProductSelectionViewModel()
+    @State private var freeEntryViewModel = FreeEntryViewModel()
 
     var body: some View {
         HStack(spacing: 0) {
@@ -32,6 +33,11 @@ struct ProductSelectionView: View {
         .navigationTitle(appState.selectedBooth ?? "Produkte")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.visible, for: .navigationBar)
+        .sheet(isPresented: $viewModel.isPresentingFreeEntry, onDismiss: freeEntryViewModel.reset) {
+            FreeEntrySheet(viewModel: freeEntryViewModel) { amount, reason in
+                viewModel.addFreeEntry(amount: amount, reason: reason)
+            }
+        }
         .onAppear {
             if let standName = appState.selectedBooth {
                 viewModel.loadProducts(for: standName)

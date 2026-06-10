@@ -17,9 +17,17 @@ struct CartRow: View {
                 Text(entry.emoji)
                     .font(.title3)
 
-                Text(entry.productName)
-                    .font(.subheadline.bold())
-                    .lineLimit(1)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(entry.productName)
+                        .font(.subheadline.bold())
+                        .lineLimit(1)
+
+                    if entry.isFreeEntry {
+                        Text("Freie Eingabe")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                }
 
                 Spacer()
 
@@ -28,46 +36,50 @@ struct CartRow: View {
                     .foregroundStyle(.primary)
             }
 
-            HStack {
-                Spacer()
+            // Free entries are unique and have a fixed amount, so they have no
+            // quantity stepper. They can still be removed via swipe-to-delete.
+            if !entry.isFreeEntry {
+                HStack {
+                    Spacer()
 
-                HStack(spacing: 0) {
-                    Button {
-                        withAnimation(.spring(response: 0.3)) {
-                            viewModel.decrementQuantity(for: entry)
+                    HStack(spacing: 0) {
+                        Button {
+                            withAnimation(.spring(response: 0.3)) {
+                                viewModel.decrementQuantity(for: entry)
+                            }
+                        } label: {
+                            Label("Weniger", systemImage: "minus")
+                                .labelStyle(.iconOnly)
+                                .font(.caption.bold())
+                                .foregroundStyle(.white)
+                                .frame(width: 32, height: 32)
+                                .background(.orange.opacity(0.8), in: .circle)
                         }
-                    } label: {
-                        Label("Weniger", systemImage: "minus")
-                            .labelStyle(.iconOnly)
-                            .font(.caption.bold())
-                            .foregroundStyle(.white)
-                            .frame(width: 32, height: 32)
-                            .background(.orange.opacity(0.8), in: .circle)
-                    }
-                    .buttonStyle(.plain)
+                        .buttonStyle(.plain)
 
-                    Text("\(entry.quantity)")
-                        .font(.callout.bold())
-                        .frame(width: 36)
-                        .contentTransition(.numericText())
-                        .multilineTextAlignment(.center)
+                        Text("\(entry.quantity)")
+                            .font(.callout.bold())
+                            .frame(width: 36)
+                            .contentTransition(.numericText())
+                            .multilineTextAlignment(.center)
 
-                    Button {
-                        withAnimation(.spring(response: 0.3)) {
-                            viewModel.incrementQuantity(for: entry)
+                        Button {
+                            withAnimation(.spring(response: 0.3)) {
+                                viewModel.incrementQuantity(for: entry)
+                            }
+                        } label: {
+                            Label("Mehr", systemImage: "plus")
+                                .labelStyle(.iconOnly)
+                                .font(.caption.bold())
+                                .foregroundStyle(.white)
+                                .frame(width: 32, height: 32)
+                                .background(.orange, in: .circle)
                         }
-                    } label: {
-                        Label("Mehr", systemImage: "plus")
-                            .labelStyle(.iconOnly)
-                            .font(.caption.bold())
-                            .foregroundStyle(.white)
-                            .frame(width: 32, height: 32)
-                            .background(.orange, in: .circle)
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
+
+                    Spacer()
                 }
-
-                Spacer()
             }
         }
         .padding(.vertical, 8)

@@ -78,19 +78,32 @@ struct CheckoutView: View {
     // MARK: - Logging
 
     /// Creates a `TransactionLog` with structured line items and persists it via SwiftData.
+    /// Regular and deposit items are stored as `TransactionItem`s; free entries are
+    /// stored as `FreeValueEntry`s with their custom amount and reason.
     private func logTransaction(paymentMethod: PaymentMethod) {
-        let items = appState.checkoutCartItems.map { entry in
-            TransactionItem(
-                productID: entry.id,
-                productName: entry.productName,
-                unitPrice: entry.unitPrice,
-                quantity: entry.quantity
-            )
-        }
+        let cartItems = appState.checkoutCartItems
+
+        let items = cartItems
+            .filter { !$0.isFreeEntry }
+            .map { entry in
+                TransactionItem(
+                    productID: entry.id,
+                    productName: entry.productName,
+                    unitPrice: entry.unitPrice,
+                    quantity: entry.quantity
+                )
+            }
+
+        let freeValueEntries = cartItems
+            .filter(\.isFreeEntry)
+            .map { entry in
+                FreeValueEntry(amount: entry.unitPrice, reason: entry.reason ?? entry.productName)
+            }
 
         let log = TransactionLog(
             standID: appState.selectedBooth ?? "Unknown",
             items: items,
+            freeValueEntries: freeValueEntries,
             total: appState.checkoutTotal,
             paymentMethod: paymentMethod
         )

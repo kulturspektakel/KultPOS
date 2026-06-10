@@ -16,7 +16,8 @@ import UIKit
     var timestamp: Date
     @Relationship(deleteRule: .cascade, inverse: \TransactionItem.log)
     var items: [TransactionItem]?
-    var freeValueEntries: [String]
+    @Relationship(deleteRule: .cascade, inverse: \FreeValueEntry.log)
+    var freeValueEntries: [FreeValueEntry]?
     var total: Double
     var paymentMethod: PaymentMethod
 
@@ -25,7 +26,7 @@ import UIKit
         standID: String,
         timestamp: Date = .now,
         items: [TransactionItem] = [],
-        freeValueEntries: [String] = [],
+        freeValueEntries: [FreeValueEntry] = [],
         total: Double,
         paymentMethod: PaymentMethod
     ) {

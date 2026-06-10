@@ -19,7 +19,11 @@ struct ProductGrid: View {
             LazyVGrid(columns: columns) {
                 ForEach(viewModel.products) { product in
                     ProductGridItem(item: product) {
-                        viewModel.addToCart(product)
+                        if product.isFreeEntry {
+                            viewModel.isPresentingFreeEntry = true
+                        } else {
+                            viewModel.addToCart(product)
+                        }
                     }
                 }
             }

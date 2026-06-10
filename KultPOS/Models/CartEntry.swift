@@ -14,6 +14,13 @@ struct CartEntry: Identifiable, Equatable {
     let unitPrice: Double
     var quantity: Int
 
+    /// Reason for a free entry. `nil` for regular products and deposit items.
+    var reason: String?
+
+    /// Free entries are unique per checkout: their amount is fixed at creation,
+    /// they don't merge with matching items, and they have no quantity stepper.
+    var isFreeEntry: Bool = false
+
     var lineTotal: Double {
         unitPrice * Double(quantity)
     }

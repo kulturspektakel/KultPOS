@@ -24,9 +24,17 @@ struct ProductGridItem: View {
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
 
-                Text(item.price.formattedAsPrice)
-                    .font(.subheadline.bold())
-                    .foregroundStyle(item.name.accentHueColor)
+                Group {
+                    if item.isFreeEntry {
+                        Text("Betrag eingeben")
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                    } else {
+                        Text(item.price.formattedAsPrice)
+                    }
+                }
+                .font(.subheadline.bold())
+                .foregroundStyle(item.name.accentHueColor)
             }
             .frame(maxWidth: .infinity, minHeight: 110)
             .padding(.vertical)
@@ -42,7 +50,9 @@ struct ProductGridItem: View {
             .shadow(color: item.name.accentHueColor.opacity(0.15), radius: 6, y: 3)
         }
         .buttonStyle(BounceButtonStyle(scaleFactor: 0.92))
-        .accessibilityLabel("\(item.name), \(item.price.formattedAsPrice)")
+        .accessibilityLabel(item.isFreeEntry
+                            ? "\(item.name), Betrag eingeben"
+                            : "\(item.name), \(item.price.formattedAsPrice)")
     }
 }
 

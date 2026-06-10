@@ -13,6 +13,7 @@ import SwiftUI
 class ProductSelectionViewModel {
     var cartItems: [CartEntry] = []
     var products: [StandItem] = []
+    var isPresentingFreeEntry = false
 
     var total: Double {
         cartItems.reduce(0) { $0 + $1.lineTotal }
@@ -27,9 +28,24 @@ class ProductSelectionViewModel {
     }
     
     func loadProducts(for standName: String) {
-        // Append the shared deposit items so they appear in every stand's
-        // selection, regardless of what stand_config.json contains.
-        products = StandConfigService.items(forStand: standName) + StandItem.depositItems
+        // Append the shared built-in items (deposits + free entry) so they appear
+        // in every stand's selection, regardless of what stand_config.json contains.
+        products = StandConfigService.items(forStand: standName) + StandItem.builtInItems
+    }
+
+    /// Adds a unique free-entry line item. Each call appends a new entry; free
+    /// entries never merge and have no quantity stepper.
+    func addFreeEntry(amount: Double, reason: String) {
+        let entry = CartEntry(
+            id: UUID().uuidString,
+            productName: reason,
+            emoji: StandItem.freeEntry.emoji,
+            unitPrice: amount,
+            quantity: 1,
+            reason: reason,
+            isFreeEntry: true
+        )
+        cartItems.append(entry)
     }
 
     func addToCart(_ product: StandItem) {
