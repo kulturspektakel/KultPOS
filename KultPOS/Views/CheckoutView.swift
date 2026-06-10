@@ -12,6 +12,7 @@ struct CheckoutView: View {
     @Environment(AppState.self) private var appState
     @Environment(\.modelContext) private var modelContext
     @State private var viewModel = CheckoutViewModel()
+    @State private var sumUpService = SumUpService()
 
     var body: some View {
         VStack {
@@ -24,9 +25,17 @@ struct CheckoutView: View {
             PaymentButtons(
                 viewModel: viewModel,
                 onCardPayment: {
-                    logTransaction(paymentMethod: .sumup)
-                    appState.clearCart()
-                    appState.navigationPath.removeLast()
+                    sumUpService.requestCheckout(
+                        total: appState.checkoutTotal,
+                        title: appState.selectedBooth
+                    ) { success in
+                        Task { @MainActor in
+                            guard success else { return }
+                            logTransaction(paymentMethod: .sumup)
+                            appState.clearCart()
+                            appState.navigationPath.removeLast()
+                        }
+                    }
                 }
             )
 
@@ -36,6 +45,18 @@ struct CheckoutView: View {
         .background(Color(.secondarySystemGroupedBackground))
         .navigationTitle("Checkout")
         .navigationBarTitleDisplayMode(.inline)
+        .alert("SumUp Fehler", isPresented: Binding(
+            get: { sumUpService.errorMessage != nil },
+            set: { if !$0 { sumUpService.errorMessage = nil } }
+        )) {
+            Button("OK") {
+                sumUpService.errorMessage = nil
+            }
+        } message: {
+            if let message = sumUpService.errorMessage {
+                Text(message)
+            }
+        }
         .sheet(isPresented: $viewModel.showCashOverlay, onDismiss: {
             viewModel.resetCashInput()
         }) {

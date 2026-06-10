@@ -26,6 +26,10 @@ struct SettingsView: View {
                     if sumUpService.isLoggedIn {
                         Label("Angemeldet", systemImage: "checkmark.circle.fill")
                             .foregroundStyle(.green)
+
+                        Button("Konfiguration", systemImage: "gearshape") {
+                            sumUpService.presentCheckoutPreferences()
+                        }
                     } else {
                         Button("Anmelden", systemImage: "person.crop.circle") {
                             sumUpService.presentLogin()
@@ -66,6 +70,18 @@ struct SettingsView: View {
                     Button("Fertig") {
                         dismiss()
                     }
+                }
+            }
+            .alert("SumUp Fehler", isPresented: Binding(
+                get: { sumUpService.errorMessage != nil },
+                set: { if !$0 { sumUpService.errorMessage = nil } }
+            )) {
+                Button("OK") {
+                    sumUpService.errorMessage = nil
+                }
+            } message: {
+                if let message = sumUpService.errorMessage {
+                    Text(message)
                 }
             }
             .onAppear {
