@@ -30,5 +30,16 @@ struct BoothCarousel: View {
 }
 
 #Preview {
-    BoothCarousel()
+    let appState = AppState()
+    appState.stands = [
+        StandConfig(stand: "Grill", emoji: "🔥", items: [
+            StandItem(name: "Wurstsemmel", price: 4.5, emoji: "🌭")
+        ]),
+        StandConfig(stand: "Bar", emoji: "🍺", items: [
+            StandItem(name: "Helles", price: 4.5, emoji: "🍺")
+        ])
+    ]
+
+    return BoothCarousel()
+        .environment(appState)
 }

@@ -7,15 +7,7 @@
 
 import Foundation
 
-enum PaymentMethod: Codable {
+enum PaymentMethod: String, Codable {
     case cash
     case sumup
-
-    nonisolated func encode(to encoder: Encoder) throws {
-        var container = encoder.singleValueContainer()
-        switch self {
-        case .cash: try container.encode("cash")
-        case .sumup: try container.encode("sumup")
-        }
-    }
 }
