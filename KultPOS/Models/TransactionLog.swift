@@ -7,7 +7,6 @@
 
 import Foundation
 import SwiftData
-import UIKit
 
 @Model class TransactionLog {
     var id: UUID
@@ -23,6 +22,7 @@ import UIKit
 
     init(
         id: UUID = UUID(),
+        deviceID: String = Device.identifier,
         standID: String,
         timestamp: Date = .now,
         items: [TransactionItem] = [],
@@ -31,7 +31,7 @@ import UIKit
         paymentMethod: PaymentMethod
     ) {
         self.id = id
-        self.deviceID = UIDevice.current.identifierForVendor?.uuidString ?? "No device ID"
+        self.deviceID = deviceID
         self.standID = standID
         self.timestamp = timestamp
         self.items = items

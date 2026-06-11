@@ -86,7 +86,7 @@ struct CartRow: View {
         .padding(.horizontal, 8)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color(uiColor: .secondarySystemBackground))
+                .fill(Color(.secondarySystemBackground))
         )
     }
 }

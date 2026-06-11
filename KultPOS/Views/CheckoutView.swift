@@ -5,6 +5,7 @@
 //  Created by Gabriel Knoll on 26.05.26.
 //
 
+import OSLog
 import SwiftData
 import SwiftUI
 
@@ -26,7 +27,7 @@ struct CheckoutView: View {
                 viewModel: viewModel,
                 onCardPayment: {
                     sumUpService.requestCheckout(
-                        total: appState.checkoutTotal,
+                        total: viewModel.total,
                         title: appState.selectedBooth
                     ) { success in
                         Task { @MainActor in
@@ -109,6 +110,14 @@ struct CheckoutView: View {
         )
 
         modelContext.insert(log)
+
+        // Persist immediately so a completed sale isn't lost if the app is
+        // terminated before SwiftData's autosave runs.
+        do {
+            try modelContext.save()
+        } catch {
+            Logger.database.error("Failed to save transaction log: \(error, privacy: .public)")
+        }
     }
 }
 

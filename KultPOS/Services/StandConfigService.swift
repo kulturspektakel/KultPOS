@@ -6,12 +6,13 @@
 //
 
 import Foundation
+import OSLog
 
 struct StandConfigService {
 
     static func loadStands() -> [StandConfig] {
         guard let url = Bundle.main.url(forResource: "stand_config", withExtension: "json") else {
-            print("⚠️ stand_config.json nicht im Bundle gefunden")
+            Logger.standConfig.warning("stand_config.json nicht im Bundle gefunden")
             return []
         }
 
@@ -20,7 +21,7 @@ struct StandConfigService {
             let stands = try JSONDecoder().decode([StandConfig].self, from: data)
             return stands
         } catch {
-            print("⚠️ Fehler beim Laden der stand_config.json: \(error)")
+            Logger.standConfig.error("Fehler beim Laden der stand_config.json: \(error, privacy: .public)")
             return []
         }
     }

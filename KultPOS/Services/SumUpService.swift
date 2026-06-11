@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import OSLog
 import SumUpSDK
 
 /// Bridges the SumUp SDK's UIKit-based flows for use from SwiftUI.
@@ -22,7 +23,7 @@ class SumUpService {
         guard let viewController = Self.topViewController else { return }
 
         SumUpSDK.presentLogin(from: viewController, animated: true) { [weak self] success, error in
-            print("Did present login with success: \(success). Error: \(String(describing: error))")
+            Logger.sumUp.debug("Did present login. success=\(success, privacy: .public) error=\(String(describing: error), privacy: .public)")
 
             Task { @MainActor in
                 self?.isLoggedIn = SumUpSDK.isLoggedIn
@@ -41,14 +42,14 @@ class SumUpService {
         guard let viewController = Self.topViewController else { return }
 
         SumUpSDK.presentCheckoutPreferences(from: viewController, animated: true) { [weak self] success, presentationError in
-            print("Did present checkout preferences with success: \(success). Error: \(String(describing: presentationError))")
+            Logger.sumUp.debug("Did present checkout preferences. success=\(success, privacy: .public) error=\(String(describing: presentationError), privacy: .public)")
 
             guard let safeError = presentationError as NSError? else {
                 // No error, nothing else to do.
                 return
             }
 
-            print("Error presenting checkout preferences: \(safeError)")
+            Logger.sumUp.error("Error presenting checkout preferences: \(safeError, privacy: .public)")
 
             let message: String
             switch (safeError.domain, safeError.code) {
@@ -105,7 +106,7 @@ class SumUpService {
 
         SumUpSDK.checkout(with: request, from: viewController) { [weak self] result, error in
             if let safeError = error as NSError? {
-                print("Error during checkout: \(safeError)")
+                Logger.sumUp.error("Error during checkout: \(safeError, privacy: .public)")
 
                 let message: String
                 if safeError.domain == SumUpSDKErrorDomain,
@@ -123,18 +124,18 @@ class SumUpService {
             }
 
             guard let safeResult = result else {
-                print("No error and no result — unexpected state")
+                Logger.sumUp.error("No error and no result — unexpected state")
                 completion(false)
                 return
             }
 
-            print("Checkout result transaction: \(String(describing: safeResult.transactionCode))")
+            Logger.sumUp.info("Checkout result transaction: \(String(describing: safeResult.transactionCode), privacy: .public)")
 
             if safeResult.success {
-                print("Checkout succeeded")
+                Logger.sumUp.info("Checkout succeeded")
                 completion(true)
             } else {
-                print("Checkout cancelled")
+                Logger.sumUp.info("Checkout cancelled")
                 completion(false)
             }
         }

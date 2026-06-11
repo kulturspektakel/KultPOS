@@ -25,8 +25,8 @@ private struct BounceButtonContainer: View {
     var body: some View {
         configuration.label
             .scaleEffect(scale)
-            .onChange(of: configuration.isPressed) { oldValue, newValue in
-                if newValue {
+            .onChange(of: configuration.isPressed) {
+                if configuration.isPressed {
                     withAnimation(.spring(response: 0.15, dampingFraction: 0.6)) {
                         scale = scaleFactor
                     }
