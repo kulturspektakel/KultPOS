@@ -11,11 +11,11 @@ import SwiftData
 @Model class TransactionItem {
     var productID: String
     var productName: String
-    var unitPrice: Double
+    var unitPrice: Decimal
     var quantity: Int
     var log: TransactionLog?
 
-    init(productID: String, productName: String, unitPrice: Double, quantity: Int) {
+    init(productID: String, productName: String, unitPrice: Decimal, quantity: Int) {
         self.productID = productID
         self.productName = productName
         self.unitPrice = unitPrice

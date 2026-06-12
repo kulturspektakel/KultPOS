@@ -17,7 +17,7 @@ import SwiftData
     var items: [TransactionItem]?
     @Relationship(deleteRule: .cascade, inverse: \FreeValueEntry.log)
     var freeValueEntries: [FreeValueEntry]?
-    var total: Double
+    var total: Decimal
     var paymentMethod: PaymentMethod
 
     init(
@@ -27,7 +27,7 @@ import SwiftData
         timestamp: Date = .now,
         items: [TransactionItem] = [],
         freeValueEntries: [FreeValueEntry] = [],
-        total: Double,
+        total: Decimal,
         paymentMethod: PaymentMethod
     ) {
         self.id = id

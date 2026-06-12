@@ -15,7 +15,7 @@ class ProductSelectionViewModel {
     var products: [StandItem] = []
     var isPresentingFreeEntry = false
 
-    var total: Double {
+    var total: Decimal {
         cartItems.reduce(0) { $0 + $1.lineTotal }
     }
 
@@ -35,7 +35,7 @@ class ProductSelectionViewModel {
 
     /// Adds a unique free-entry line item. Each call appends a new entry; free
     /// entries never merge and have no quantity stepper.
-    func addFreeEntry(amount: Double, reason: String) {
+    func addFreeEntry(amount: Decimal, reason: String) {
         let entry = CartEntry(
             id: UUID().uuidString,
             productName: reason,

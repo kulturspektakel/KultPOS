@@ -9,7 +9,7 @@ import SwiftUI
 
 /// Displays the computed change amount to return to the customer.
 struct CashChangeRow: View {
-    let changeAmount: Double?
+    let changeAmount: Decimal?
 
     var body: some View {
         HStack {

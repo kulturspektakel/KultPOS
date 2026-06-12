@@ -9,7 +9,7 @@ import SwiftUI
 
 /// Shows the total amount row in the cash payment sheet.
 struct CashTotalRow: View {
-    let total: Double
+    let total: Decimal
 
     var body: some View {
         HStack {

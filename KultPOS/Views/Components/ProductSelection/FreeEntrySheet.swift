@@ -12,7 +12,7 @@ import SwiftUI
 /// the amount is a valid euro value and a reason is provided.
 struct FreeEntrySheet: View {
     @Bindable var viewModel: FreeEntryViewModel
-    let onAdd: (Double, String) -> Void
+    let onAdd: (Decimal, String) -> Void
 
     @Environment(\.dismiss) private var dismiss
 

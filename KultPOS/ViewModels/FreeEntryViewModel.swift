@@ -14,9 +14,9 @@ class FreeEntryViewModel {
     var reason: String = ""
 
     /// The entered amount, parsed from the text input. `nil` if unparseable.
-    var amount: Double? {
+    var amount: Decimal? {
         let sanitized = amountText.replacing(",", with: ".")
-        return Double(sanitized)
+        return Decimal(string: sanitized)
     }
 
     /// The reason with surrounding whitespace removed.

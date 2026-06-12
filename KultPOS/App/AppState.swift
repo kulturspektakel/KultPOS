@@ -19,7 +19,7 @@ class AppState {
     var selectedBooth: String?
     var navigationPath = NavigationPath()
     var stands: [StandConfig] = []
-    var checkoutTotal: Double = 0
+    var checkoutTotal: Decimal = 0
     var checkoutCartItems: [CartEntry] = []
     var clearCart: () -> Void = { }
 

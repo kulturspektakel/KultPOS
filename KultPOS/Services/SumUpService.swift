@@ -74,7 +74,7 @@ class SumUpService {
     ///   - title: An optional description shown on the receipt.
     ///   - completion: Called with `true` on a successful charge, `false` otherwise
     ///     (cancellation, error, or not logged in).
-    func requestCheckout(total: Double, title: String?, completion: @escaping (Bool) -> Void) {
+    func requestCheckout(total: Decimal, title: String?, completion: @escaping (Bool) -> Void) {
         guard let merchantCurrencyCode = SumUpSDK.currentMerchant?.currencyCode else {
             errorMessage = "Nicht angemeldet"
             completion(false)
@@ -86,7 +86,7 @@ class SumUpService {
             return
         }
 
-        let decimalTotal = NSDecimalNumber(value: total)
+        let decimalTotal = NSDecimalNumber(decimal: total)
         guard decimalTotal != .zero else {
             completion(false)
             return

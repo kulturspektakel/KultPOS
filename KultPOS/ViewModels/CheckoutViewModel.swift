@@ -10,19 +10,19 @@ import Foundation
 @MainActor
 @Observable
 class CheckoutViewModel {
-    var total: Double = 0
+    var total: Decimal = 0
     var givenAmountText: String = ""
     var showCashOverlay: Bool = false
 
     /// The amount entered by the customer, parsed from the keypad input.
-    var givenAmount: Double? {
+    var givenAmount: Decimal? {
         let sanitized = givenAmountText.replacing(",", with: ".")
-        return Double(sanitized)
+        return Decimal(string: sanitized)
     }
 
     /// The change to return to the customer. Returns nil if the input is
     /// invalid or insufficient.
-    var changeAmount: Double? {
+    var changeAmount: Decimal? {
         guard let given = givenAmount, given >= total else { return nil }
         return given - total
     }

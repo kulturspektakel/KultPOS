@@ -10,6 +10,6 @@ import Foundation
 struct StandItem: Codable, Identifiable {
     var id: String { name }
     let name: String
-    let price: Double
+    let price: Decimal
     let emoji: String
 }

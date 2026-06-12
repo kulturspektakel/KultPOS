@@ -11,7 +11,7 @@ struct CartEntry: Identifiable, Equatable {
     let id: String
     let productName: String
     let emoji: String
-    let unitPrice: Double
+    let unitPrice: Decimal
     var quantity: Int
 
     /// Reason for a free entry. `nil` for regular products and deposit items.
@@ -21,7 +21,7 @@ struct CartEntry: Identifiable, Equatable {
     /// they don't merge with matching items, and they have no quantity stepper.
     var isFreeEntry: Bool = false
 
-    var lineTotal: Double {
-        unitPrice * Double(quantity)
+    var lineTotal: Decimal {
+        unitPrice * Decimal(quantity)
     }
 }

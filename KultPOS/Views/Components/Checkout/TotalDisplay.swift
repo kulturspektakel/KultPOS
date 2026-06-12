@@ -9,7 +9,7 @@ import SwiftUI
 
 /// Prominently displays the total amount to be paid.
 struct TotalDisplay: View {
-    let total: Double
+    let total: Decimal
 
     var body: some View {
         VStack {

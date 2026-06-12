@@ -9,11 +9,11 @@ import Foundation
 import SwiftData
 
 @Model class FreeValueEntry {
-    var amount: Double
+    var amount: Decimal
     var reason: String
     var log: TransactionLog?
 
-    init(amount: Double, reason: String) {
+    init(amount: Decimal, reason: String) {
         self.amount = amount
         self.reason = reason
     }
