@@ -12,7 +12,7 @@ struct ProductGrid: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading) {
+            VStack(alignment: .leading, spacing: 30) {
                 ProductGridSection(title: "Produkte", items: viewModel.products) { product in
                     viewModel.addToCart(product)
                 }

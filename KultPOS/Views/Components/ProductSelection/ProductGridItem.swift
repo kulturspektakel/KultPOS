@@ -38,7 +38,7 @@ struct ProductGridItem: View {
             }
             .frame(maxWidth: .infinity, minHeight: 110)
             .padding(.vertical)
-            .padding(.horizontal, 8)
+            .padding(.horizontal)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(item.name.pastelColor)
