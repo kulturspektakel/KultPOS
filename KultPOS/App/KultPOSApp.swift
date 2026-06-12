@@ -12,7 +12,15 @@ import SumUpSDK
 @main
 struct KultPOSApp: App {
     @State private var appState = AppState()
-    
+    @State private var sumUpService: SumUpService
+
+    init() {
+        // Set up the SDK before anything reads its login state, so a session
+        // restored from the Keychain is reported correctly on launch.
+        SumUpSDK.setup(affiliateKey: "REMOVED-AFFILIATE-KEY")
+        _sumUpService = State(initialValue: SumUpService())
+    }
+
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             FreeValueEntry.self,
@@ -57,9 +65,7 @@ struct KultPOSApp: App {
                     }
             }
             .environment(appState)
-            .onAppear {
-                SumUpSDK.setup(affiliateKey: "REMOVED-AFFILIATE-KEY")
-            }
+            .environment(sumUpService)
         }
         .modelContainer(sharedModelContainer)
     }

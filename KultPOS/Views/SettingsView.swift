@@ -7,17 +7,32 @@
 
 import SwiftUI
 import SwiftData
+import OSLog
 
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \TransactionLog.timestamp, order: .reverse) private var logs: [TransactionLog]
-    @State private var sumUpService = SumUpService()
+    @Environment(SumUpService.self) private var sumUpService
     @State private var selectedLog: TransactionLog?
+    @State private var exportURL: URL?
 
     /// The URL of the SwiftData SQLite store file.
     private var databaseURL: URL? {
         modelContext.container.configurations.first?.url
+    }
+
+    /// Builds a complete, checkpointed copy of the store for export. The live
+    /// store keeps recent writes in its `-wal` sidecar, so sharing the raw file
+    /// would omit the newest transactions.
+    private func prepareExport() {
+        guard let databaseURL else { return }
+        do {
+            try? modelContext.save()
+            exportURL = try DatabaseExporter.exportCopy(of: databaseURL)
+        } catch {
+            Logger.database.error("Database export failed: \(error)")
+        }
     }
 
     var body: some View {
@@ -39,13 +54,16 @@ struct SettingsView: View {
                 }
 
                 Section("Datenbank") {
-                    if let url = databaseURL {
+                    if let exportURL {
                         ShareLink(
-                            item: url,
+                            item: exportURL,
                             preview: SharePreview("KultPOS Datenbank")
                         ) {
                             Label("Datenbank exportieren", systemImage: "square.and.arrow.up")
                         }
+                    } else {
+                        Label("Export wird vorbereitet …", systemImage: "square.and.arrow.up")
+                            .foregroundStyle(.secondary)
                     }
                 }
 
@@ -94,8 +112,10 @@ struct SettingsView: View {
                 TransactionDetailView(log: log)
             }
             .onAppear {
-                // Flush pending writes so the exported database is up to date.
-                try? modelContext.save()
+                // Reflect a login restored from the Keychain after SDK setup.
+                sumUpService.refreshLoginState()
+                // Build a complete, checkpointed copy for export.
+                prepareExport()
             }
         }
     }
@@ -104,4 +124,5 @@ struct SettingsView: View {
 #Preview {
     SettingsView()
         .modelContainer(for: TransactionLog.self, inMemory: true)
+        .environment(SumUpService())
 }

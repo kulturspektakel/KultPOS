@@ -13,7 +13,7 @@ struct CheckoutView: View {
     @Environment(AppState.self) private var appState
     @Environment(\.modelContext) private var modelContext
     @State private var viewModel = CheckoutViewModel()
-    @State private var sumUpService = SumUpService()
+    @Environment(SumUpService.self) private var sumUpService
 
     var body: some View {
         VStack {
@@ -162,4 +162,5 @@ struct CheckoutView: View {
         CheckoutView()
     }
     .environment(appState)
+    .environment(SumUpService())
 }

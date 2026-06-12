@@ -18,6 +18,14 @@ class SumUpService {
     /// Set when a SumUp operation produces a user-facing error. Drive an alert from this.
     var errorMessage: String?
 
+    /// Re-reads the persisted login state from the SDK.
+    ///
+    /// The SDK only reports a valid session once `SumUpSDK.setup(affiliateKey:)` has run,
+    /// so call this from `onAppear` to reflect a login that was restored from the Keychain.
+    func refreshLoginState() {
+        isLoggedIn = SumUpSDK.isLoggedIn
+    }
+
     /// Presents the SumUp login view controller from the topmost presented view controller.
     func presentLogin() {
         guard let viewController = Self.topViewController else { return }
