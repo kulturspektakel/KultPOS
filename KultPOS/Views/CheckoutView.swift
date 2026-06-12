@@ -23,25 +23,31 @@ struct CheckoutView: View {
 
             Spacer()
 
-            PaymentButtons(
-                viewModel: viewModel,
-                onCardPayment: {
-                    sumUpService.requestCheckout(
-                        total: viewModel.total,
-                        title: appState.selectedBooth
-                    ) { success in
-                        Task { @MainActor in
-                            guard success else { return }
-                            logTransaction(paymentMethod: .sumup)
-                            appState.clearCart()
-                            appState.navigationPath.removeLast()
-                        }
-                    }
-                },
-                onGutscheinPayment: {
-                    viewModel.showGutscheinConfirmation = true
+            if viewModel.isPayout {
+                PayoutButton {
+                    viewModel.showPayoutSheet = true
                 }
-            )
+            } else {
+                PaymentButtons(
+                    viewModel: viewModel,
+                    onCardPayment: {
+                        sumUpService.requestCheckout(
+                            total: viewModel.total,
+                            title: appState.selectedBooth
+                        ) { success in
+                            Task { @MainActor in
+                                guard success else { return }
+                                logTransaction(paymentMethod: .sumup)
+                                appState.clearCart()
+                                appState.navigationPath.removeLast()
+                            }
+                        }
+                    },
+                    onGutscheinPayment: {
+                        viewModel.showGutscheinConfirmation = true
+                    }
+                )
+            }
 
             Spacer()
         }
@@ -70,6 +76,20 @@ struct CheckoutView: View {
             }
         } message: {
             Text("Ein Gutschein kann für genau ein Produkt eingelöst werden. Wurden ausreichend Gutscheine für die Anzahl der gewünschten Produkte gegeben?")
+        }
+        .sheet(isPresented: $viewModel.showPayoutSheet) {
+            PayoutSheet(
+                amount: abs(viewModel.total),
+                onConfirm: {
+                    viewModel.showPayoutSheet = false
+                    logTransaction(paymentMethod: .cash)
+                    appState.clearCart()
+                    appState.navigationPath.removeLast()
+                },
+                onCancel: {
+                    viewModel.showPayoutSheet = false
+                }
+            )
         }
         .sheet(isPresented: $viewModel.showCashOverlay, onDismiss: {
             viewModel.resetCashInput()

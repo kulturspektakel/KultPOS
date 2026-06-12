@@ -14,6 +14,13 @@ class CheckoutViewModel {
     var givenAmountText: String = ""
     var showCashOverlay: Bool = false
     var showGutscheinConfirmation: Bool = false
+    var showPayoutSheet: Bool = false
+
+    /// Whether the checkout total is a payout to the customer (e.g. from
+    /// deposit returns) rather than an amount to be collected.
+    var isPayout: Bool {
+        total < 0
+    }
 
     /// The amount entered by the customer, parsed from the keypad input.
     var givenAmount: Decimal? {
