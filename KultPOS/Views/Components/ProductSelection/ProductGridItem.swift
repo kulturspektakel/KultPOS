@@ -32,13 +32,14 @@ struct ProductGridItem: View {
                     if item.isFreeEntry {
                         Text("Betrag eingeben")
                             .lineLimit(1)
-                            .minimumScaleFactor(0.7)
+                            .foregroundStyle(Color.secondary)
+                            .font(.footnote.bold())
                     } else {
                         Text(item.price.formattedAsPrice)
+                            .foregroundStyle(palette.accent)
+                            .font(.subheadline.bold())
                     }
                 }
-                .font(.subheadline.bold())
-                .foregroundStyle(palette.accent)
             }
             .frame(maxWidth: .infinity, minHeight: 110)
             .padding(.vertical)
