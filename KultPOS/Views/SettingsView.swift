@@ -13,6 +13,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \TransactionLog.timestamp, order: .reverse) private var logs: [TransactionLog]
     @State private var sumUpService = SumUpService()
+    @State private var selectedLog: TransactionLog?
 
     /// The URL of the SwiftData SQLite store file.
     private var databaseURL: URL? {
@@ -55,10 +56,15 @@ struct SettingsView: View {
                             .font(.subheadline)
                     } else {
                         ForEach(logs.enumerated(), id: \.element.id) { index, log in
-                            TransactionLogRow(
-                                logID: logs.count - index,
-                                log: log
-                            )
+                            Button {
+                                selectedLog = log
+                            } label: {
+                                TransactionLogRow(
+                                    logID: logs.count - index,
+                                    log: log
+                                )
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -83,6 +89,9 @@ struct SettingsView: View {
                 if let message = sumUpService.errorMessage {
                     Text(message)
                 }
+            }
+            .sheet(item: $selectedLog) { log in
+                TransactionDetailView(log: log)
             }
             .onAppear {
                 // Flush pending writes so the exported database is up to date.
