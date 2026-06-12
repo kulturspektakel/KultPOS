@@ -9,21 +9,19 @@ import SwiftUI
 
 struct ProductGrid: View {
     @Bindable var viewModel: ProductSelectionViewModel
-    
-    private let columns = [
-        GridItem(.adaptive(minimum: 120, maximum: 200))
-    ]
-    
+
     var body: some View {
         ScrollView {
-            LazyVGrid(columns: columns) {
-                ForEach(viewModel.products) { product in
-                    ProductGridItem(item: product) {
-                        if product.isFreeEntry {
-                            viewModel.isPresentingFreeEntry = true
-                        } else {
-                            viewModel.addToCart(product)
-                        }
+            VStack(alignment: .leading) {
+                ProductGridSection(title: "Produkte", items: viewModel.products) { product in
+                    viewModel.addToCart(product)
+                }
+
+                ProductGridSection(title: "Standard", items: viewModel.standardItems) { product in
+                    if product.isFreeEntry {
+                        viewModel.isPresentingFreeEntry = true
+                    } else {
+                        viewModel.addToCart(product)
                     }
                 }
             }

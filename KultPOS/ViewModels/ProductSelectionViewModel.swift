@@ -13,6 +13,7 @@ import SwiftUI
 class ProductSelectionViewModel {
     var cartItems: [CartEntry] = []
     var products: [StandItem] = []
+    var standardItems: [StandItem] = []
     var isPresentingFreeEntry = false
 
     var total: Decimal {
@@ -28,9 +29,11 @@ class ProductSelectionViewModel {
     }
     
     func loadProducts(for standName: String) {
-        // Append the shared built-in items (deposits + free entry) so they appear
-        // in every stand's selection, regardless of what stand_config.json contains.
-        products = StandConfigService.items(forStand: standName) + StandItem.builtInItems
+        // The stand's own products come from stand_config.json, while the shared
+        // built-in items (deposits + free entry) are always shown alongside them
+        // in their own section, regardless of what the config contains.
+        products = StandConfigService.items(forStand: standName)
+        standardItems = StandItem.builtInItems
     }
 
     /// Adds a unique free-entry line item. Each call appends a new entry; free
