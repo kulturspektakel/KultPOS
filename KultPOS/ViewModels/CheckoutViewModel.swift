@@ -13,6 +13,7 @@ class CheckoutViewModel {
     var total: Decimal = 0
     var givenAmountText: String = ""
     var showCashOverlay: Bool = false
+    var showGutscheinConfirmation: Bool = false
 
     /// The amount entered by the customer, parsed from the keypad input.
     var givenAmount: Decimal? {

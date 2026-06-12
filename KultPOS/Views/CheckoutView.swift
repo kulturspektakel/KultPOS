@@ -37,6 +37,9 @@ struct CheckoutView: View {
                             appState.navigationPath.removeLast()
                         }
                     }
+                },
+                onGutscheinPayment: {
+                    viewModel.showGutscheinConfirmation = true
                 }
             )
 
@@ -57,6 +60,16 @@ struct CheckoutView: View {
             if let message = sumUpService.errorMessage {
                 Text(message)
             }
+        }
+        .alert("Zahlung mit Gutschein", isPresented: $viewModel.showGutscheinConfirmation) {
+            Button("Nein", role: .cancel) {}
+            Button("Ja") {
+                logTransaction(paymentMethod: .gutschein)
+                appState.clearCart()
+                appState.navigationPath.removeLast()
+            }
+        } message: {
+            Text("Ein Gutschein kann für genau ein Produkt eingelöst werden. Wurden ausreichend Gutscheine für die Anzahl der gewünschten Produkte gegeben?")
         }
         .sheet(isPresented: $viewModel.showCashOverlay, onDismiss: {
             viewModel.resetCashInput()

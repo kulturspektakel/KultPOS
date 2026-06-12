@@ -10,4 +10,5 @@ import Foundation
 enum PaymentMethod: String, Codable {
     case cash
     case sumup
+    case gutschein
 }

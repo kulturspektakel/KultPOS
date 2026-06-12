@@ -11,6 +11,7 @@ import SwiftUI
 struct PaymentButtons: View {
     @Bindable var viewModel: CheckoutViewModel
     let onCardPayment: () -> Void
+    let onGutscheinPayment: () -> Void
 
     var body: some View {
         HStack {
@@ -27,6 +28,13 @@ struct PaymentButtons: View {
                 systemImage: "creditcard",
                 color: .blue,
                 action: onCardPayment
+            )
+
+            PaymentMethodButton(
+                title: "Gutschein",
+                systemImage: "ticket",
+                color: .orange,
+                action: onGutscheinPayment
             )
         }
         .padding(.horizontal)
