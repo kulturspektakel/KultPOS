@@ -14,7 +14,7 @@ struct ProductGridSection: View {
     let onSelect: (StandItem) -> Void
 
     private let columns = [
-        GridItem(.adaptive(minimum: 140, maximum: 260))
+        GridItem(.adaptive(minimum: 130, maximum: 260))
     ]
 
     var body: some View {

@@ -11,6 +11,10 @@ struct ProductGridItem: View {
     let item: StandItem
     let onTap: () -> Void
 
+    private var palette: TilePalette {
+        .forKey(item.name)
+    }
+
     var body: some View {
         Button(action: onTap) {
             VStack {
@@ -20,7 +24,7 @@ struct ProductGridItem: View {
 
                 Text(item.name)
                     .font(.subheadline.bold())
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(palette.accent)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
 
@@ -34,20 +38,20 @@ struct ProductGridItem: View {
                     }
                 }
                 .font(.subheadline.bold())
-                .foregroundStyle(item.name.accentHueColor)
+                .foregroundStyle(palette.accent)
             }
             .frame(maxWidth: .infinity, minHeight: 110)
             .padding(.vertical)
-            .padding(.horizontal)
+            .padding(.horizontal, 8)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(item.name.pastelColor)
+                    .fill(palette.fill)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(item.name.accentHueColor.opacity(0.3), lineWidth: 1.5)
+                    .strokeBorder(palette.accent.opacity(0.3), lineWidth: 1.5)
             )
-            .shadow(color: item.name.accentHueColor.opacity(0.15), radius: 6, y: 3)
+            .shadow(color: palette.accent.opacity(0.15), radius: 6, y: 3)
         }
         .buttonStyle(BounceButtonStyle(scaleFactor: 0.92))
         .accessibilityLabel(item.isFreeEntry

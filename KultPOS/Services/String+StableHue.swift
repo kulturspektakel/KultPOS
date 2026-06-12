@@ -8,23 +8,18 @@
 import SwiftUI
 
 extension String {
-    /// A stable hue value (0...1) derived from a deterministic hash (djb2).
-    /// Unlike `hashValue`, this is consistent across app launches.
-    var stableHue: Double {
+    /// A non-negative, deterministic hash (djb2) that stays consistent across
+    /// app launches, unlike `hashValue`. Used to map a name onto a stable color.
+    var stableHashValue: Int {
         // Mask off the sign bit instead of using `abs`, which would trap on
         // `Int.min` if the overflowing hash ever lands there.
         let hash = self.utf8.reduce(5381) { ($0 &<< 5) &+ $0 &+ Int($1) }
-        return Double((hash & .max) % 360) / 360.0
+        return hash & .max
     }
 
-    /// A pastel color derived from the string's stable hue.
-    var pastelColor: Color {
-        Color(hue: stableHue, saturation: 0.35, brightness: 0.95)
-    }
-
-    /// A darker accent color derived from the string's stable hue.
-    var accentHueColor: Color {
-        Color(hue: stableHue, saturation: 0.6, brightness: 0.7)
+    /// A stable hue value (0...1) derived from ``stableHashValue``.
+    var stableHue: Double {
+        Double(stableHashValue % 360) / 360.0
     }
 
     /// A gradient pair derived from the string's stable hue.
