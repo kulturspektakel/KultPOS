@@ -9,11 +9,8 @@ import SwiftUI
 
 struct ProductGridItem: View {
     let item: StandItem
+    let accentColor: Color
     let onTap: () -> Void
-
-    private var palette: TilePalette {
-        .forKey(item.name)
-    }
 
     var body: some View {
         Button(action: onTap) {
@@ -24,7 +21,7 @@ struct ProductGridItem: View {
 
                 Text(item.name)
                     .font(.subheadline.bold())
-                    .foregroundStyle(palette.accent)
+                    .foregroundStyle(accentColor)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
 
@@ -36,7 +33,7 @@ struct ProductGridItem: View {
                             .font(.footnote.bold())
                     } else {
                         Text(item.price.formattedAsPrice)
-                            .foregroundStyle(palette.accent)
+                            .foregroundStyle(accentColor)
                             .font(.subheadline.bold())
                     }
                 }
@@ -46,13 +43,13 @@ struct ProductGridItem: View {
             .padding(.horizontal, 8)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(palette.fill)
+                    .fill(accentColor.mix(with: Color(.secondarySystemBackground), by: 0.9))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(palette.accent.opacity(0.3), lineWidth: 1.5)
+                    .strokeBorder(accentColor.opacity(0.4), lineWidth: 1.5)
             )
-            .shadow(color: palette.accent.opacity(0.15), radius: 6, y: 3)
+            .shadow(color: .black.opacity(0.06), radius: 5, y: 2)
         }
         .buttonStyle(BounceButtonStyle(scaleFactor: 0.92))
         .accessibilityLabel(item.isFreeEntry
@@ -63,7 +60,7 @@ struct ProductGridItem: View {
 
 #Preview {
     let sampleItem = StandItem(name: "Wurstsemmel", price: 4.5, emoji: "🌭")
-    return ProductGridItem(item: sampleItem, onTap: {})
+    return ProductGridItem(item: sampleItem, accentColor: TilePalette.accents[0], onTap: {})
         .frame(width: 150, height: 140)
         .padding()
 }

@@ -25,8 +25,8 @@ struct ProductGridSection: View {
                     .bold()
 
                 LazyVGrid(columns: columns) {
-                    ForEach(items) { item in
-                        ProductGridItem(item: item) {
+                    ForEach(items.enumerated(), id: \.element.id) { index, item in
+                        ProductGridItem(item: item, accentColor: TilePalette.accent(at: index)) {
                             onSelect(item)
                         }
                     }
