@@ -13,17 +13,19 @@ struct CashConfirmButton: View {
     let onConfirm: () -> Void
 
     var body: some View {
-        Button("Bezahlung bestätigen", systemImage: "checkmark.circle.fill") {
-            onConfirm()
+        Button(action: onConfirm) {
+            Label("Bezahlung bestätigen", systemImage: "checkmark.circle.fill")
+                .font(.headline)
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical)
+                .background(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(canConfirm ? Color.green : Color.gray.opacity(0.4))
+                )
+                .contentShape(.rect(cornerRadius: 14, style: .continuous))
         }
-        .font(.headline)
-        .foregroundStyle(.white)
-        .frame(maxWidth: .infinity)
-        .padding(.vertical)
-        .background(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(canConfirm ? Color.green : Color.gray.opacity(0.4))
-        )
+        .buttonStyle(.plain)
         .shadow(
             color: canConfirm ? .green.opacity(0.3) : .clear,
             radius: 8, y: 4

@@ -24,6 +24,8 @@ private struct BounceButtonContainer: View {
     
     var body: some View {
         configuration.label
+            // Make the entire styled frame tappable, not just the text/icon.
+            .contentShape(.rect)
             .scaleEffect(scale)
             .onChange(of: configuration.isPressed) {
                 if configuration.isPressed {

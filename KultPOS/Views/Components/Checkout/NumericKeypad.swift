@@ -48,21 +48,24 @@ struct KeypadButton: View {
     let action: () -> Void
 
     var body: some View {
-        Group {
-            if key == "delete" {
-                Button("Löschen", systemImage: "delete.backward", action: action)
-                    .labelStyle(.iconOnly)
-            } else {
-                Button(key, action: action)
+        Button(action: action) {
+            Group {
+                if key == "delete" {
+                    Label("Löschen", systemImage: "delete.backward")
+                        .labelStyle(.iconOnly)
+                } else {
+                    Text(key)
+                }
             }
+            .font(.title2.bold())
+            .frame(maxWidth: .infinity)
+            .padding(.vertical)
+            .background(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(.fill.quinary)
+            )
+            .contentShape(.rect(cornerRadius: 12, style: .continuous))
         }
-        .font(.title2.bold())
-        .frame(maxWidth: .infinity)
-        .padding(.vertical)
-        .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(.fill.quinary)
-        )
         .buttonStyle(.plain)
     }
 }

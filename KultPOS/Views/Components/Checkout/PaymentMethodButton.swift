@@ -15,17 +15,20 @@ struct PaymentMethodButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(title, systemImage: systemImage, action: action)
-            .labelStyle(PaymentMethodLabelStyle())
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .padding(.vertical)
-            .background(
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(color.gradient)
-            )
-            .shadow(color: color.opacity(0.3), radius: 12, y: 6)
-            .buttonStyle(.plain)
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .labelStyle(PaymentMethodLabelStyle())
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(.vertical)
+                .background(
+                    RoundedRectangle(cornerRadius: 20, style: .continuous)
+                        .fill(color.gradient)
+                )
+                .contentShape(.rect(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .shadow(color: color.opacity(0.3), radius: 12, y: 6)
     }
 }
 
