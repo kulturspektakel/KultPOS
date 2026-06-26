@@ -62,11 +62,21 @@
                 "name": "Kindercocktail",
                 "price": 5.0,
                 "emoji": "🍹"
+            },
+            {
+                "name": "Monster Slush",
+                "price": 3.5,
+                "emoji": "👹"
+            },
+            {
+                "name": "Daiquiri Slush",
+                "price": 7.5,
+                "emoji": "❄️"
             }
         ]
     },
     {
-        "stand": "Grill",
+        "stand": "Essen",
         "emoji": "🔥",
         "items": [
             {
@@ -88,17 +98,16 @@
                 "name": "Grillkäse",
                 "price": 4.0,
                 "emoji": "🧀"
-            }
-        ]
-    },
-    {
-        "stand": "Burger",
-        "emoji": "🍔",
-        "items": [
+            },
             {
                 "name": "Smash Burger",
                 "price": 6.0,
                 "emoji": "🍔"
+            },
+            {
+                "name": "Double Smash Burger",
+                "price": 8.0,
+                "emoji": "🇺🇸"
             },
             {
                 "name": "Veggie Smash Burger",

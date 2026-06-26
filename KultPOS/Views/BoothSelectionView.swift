@@ -14,9 +14,9 @@ struct BoothSelectionView: View {
     var body: some View {
         VStack(spacing: 0) {
             VStack {
-                Text("Sumup Test Account: Kartenzahlung ist noch nicht live!")
-                    .font(.largeTitle)
-                    .foregroundStyle(.red)
+//                Text("Sumup Test Account: Kartenzahlung ist noch nicht live!")
+//                    .font(.largeTitle)
+//                    .foregroundStyle(.red)
                 Text("Wähle deinen Stand")
                     .font(.title.bold())
                     .foregroundStyle(.primary)
