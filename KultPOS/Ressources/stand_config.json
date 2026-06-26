@@ -4,115 +4,74 @@
         "emoji": "🍺",
         "items": [
             {
-                "name": "Bier",
-                "price": 4.5,
+                "name": "Helles",
+                "price": 4.0,
                 "emoji": "🍺"
             },
             {
-                "name": "Radler",
-                "price": 4.5,
-                "emoji": "🍋"
-            },
-            {
-                "name": "Spritz",
-                "price": 7.5,
-                "emoji": "🍊"
-            },
-            {
-                "name": "Longdrinks",
-                "price": 7.5,
-                "emoji": "🥃"
-            },
-            {
-                "name": "Alkoholfreie Drinks",
-                "price": 7.5,
+                "name": "Alkfreies Helles",
+                "price": 4.0,
                 "emoji": "🚗"
             },
             {
-                "name": "Weinschorle",
-                "price": 5.0,
-                "emoji": "🍷"
+                "name": "Radler",
+                "price": 4.0,
+                "emoji": "🍋"
             },
             {
-                "name": "Weißwein",
-                "price": 7.0,
-                "emoji": "🥂"
-            },
-            {
-                "name": "Wasser",
-                "price": 3.0,
-                "emoji": "💧"
-            },
-            {
-                "name": "Schorlen",
-                "price": 3.5,
-                "emoji": "🧃"
-            },
-            {
-                "name": "Paulaner Cola",
-                "price": 3.0,
-                "emoji": "🥤"
-            },
-            {
-                "name": "Paulaner Spezi",
+                "name": "Spezi",
                 "price": 3.5,
                 "emoji": "🟤"
             },
             {
-                "name": "Kindercocktail",
+                "name": "Apfelschorle",
+                "price": 3.5,
+                "emoji": "🧃"
+            },
+            {
+                "name": "Wasser 0,75l",
+                "price": 3.5,
+                "emoji": "💧"
+            },
+            {
+                "name": "Weißwein 0,75l",
+                "price": 16.0,
+                "emoji": "🍷"
+            },
+            {
+                "name": "Weißwein Schorle 0,3l",
+                "price": 4.5,
+                "emoji": "🥂"
+            },
+            {
+                "name": "Longdrinks",
+                "price": 5.0,
+                "emoji": "🥃"
+            },
+            {
+                "name": "Aperol Spritz",
+                "price": 5.0,
+                "emoji": "🍊"
+            },
+            {
+                "name": "Sarti Spritz",
                 "price": 5.0,
                 "emoji": "🍹"
             },
             {
-                "name": "Monster Slush",
-                "price": 3.5,
-                "emoji": "👹"
+                "name": "Kaffee",
+                "price": 2.5,
+                "emoji": "☕"
             },
             {
-                "name": "Daiquiri Slush",
-                "price": 7.5,
-                "emoji": "❄️"
-            }
-        ]
-    },
-    {
-        "stand": "Essen",
-        "emoji": "🔥",
-        "items": [
-            {
-                "name": "Bratwurst",
-                "price": 4.0,
-                "emoji": "🌭"
+                "name": "Shots",
+                "price": 2.5,
+                "emoji": "🔫"
             },
             {
-                "name": "Halsgrat",
-                "price": 5.0,
-                "emoji": "🥩"
-            },
-            {
-                "name": "Gemüsesemmel",
-                "price": 4.0,
-                "emoji": "🥬"
-            },
-            {
-                "name": "Grillkäse",
-                "price": 4.0,
-                "emoji": "🧀"
-            },
-            {
-                "name": "Smash Burger",
-                "price": 6.0,
-                "emoji": "🍔"
-            },
-            {
-                "name": "Double Smash Burger",
-                "price": 8.0,
-                "emoji": "🇺🇸"
-            },
-            {
-                "name": "Veggie Smash Burger",
-                "price": 6.0,
-                "emoji": "🥬"
+                "name": "5 Shots",
+                "price": 10.0,
+                "emoji": "🔥"
             }
         ]
     }

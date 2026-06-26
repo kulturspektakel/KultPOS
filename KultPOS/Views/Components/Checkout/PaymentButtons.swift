@@ -10,6 +10,7 @@ import SwiftUI
 /// Two large buttons for selecting the payment method.
 struct PaymentButtons: View {
     @Bindable var viewModel: CheckoutViewModel
+    let onCashPayment: () -> Void
     let onCardPayment: () -> Void
     let onGutscheinPayment: () -> Void
 
@@ -20,7 +21,7 @@ struct PaymentButtons: View {
                 systemImage: "banknote",
                 color: .green
             ) {
-                viewModel.showCashOverlay = true
+                onCashPayment()
             }
 
             PaymentMethodButton(

@@ -1,0 +1,119 @@
+[
+    {
+        "stand": "Bar",
+        "emoji": "🍺",
+        "items": [
+            {
+                "name": "Bier",
+                "price": 4.5,
+                "emoji": "🍺"
+            },
+            {
+                "name": "Radler",
+                "price": 4.5,
+                "emoji": "🍋"
+            },
+            {
+                "name": "Spritz",
+                "price": 7.5,
+                "emoji": "🍊"
+            },
+            {
+                "name": "Longdrinks",
+                "price": 7.5,
+                "emoji": "🥃"
+            },
+            {
+                "name": "Alkoholfreie Drinks",
+                "price": 7.5,
+                "emoji": "🚗"
+            },
+            {
+                "name": "Weinschorle",
+                "price": 5.0,
+                "emoji": "🍷"
+            },
+            {
+                "name": "Weißwein",
+                "price": 7.0,
+                "emoji": "🥂"
+            },
+            {
+                "name": "Wasser",
+                "price": 3.0,
+                "emoji": "💧"
+            },
+            {
+                "name": "Schorlen",
+                "price": 3.5,
+                "emoji": "🧃"
+            },
+            {
+                "name": "Paulaner Cola",
+                "price": 3.0,
+                "emoji": "🥤"
+            },
+            {
+                "name": "Paulaner Spezi",
+                "price": 3.5,
+                "emoji": "🟤"
+            },
+            {
+                "name": "Kindercocktail",
+                "price": 5.0,
+                "emoji": "🍹"
+            },
+            {
+                "name": "Monster Slush",
+                "price": 3.5,
+                "emoji": "👹"
+            },
+            {
+                "name": "Daiquiri Slush",
+                "price": 7.5,
+                "emoji": "❄️"
+            }
+        ]
+    },
+    {
+        "stand": "Essen",
+        "emoji": "🔥",
+        "items": [
+            {
+                "name": "Bratwurst",
+                "price": 4.0,
+                "emoji": "🌭"
+            },
+            {
+                "name": "Halsgrat",
+                "price": 5.0,
+                "emoji": "🥩"
+            },
+            {
+                "name": "Gemüsesemmel",
+                "price": 4.0,
+                "emoji": "🥬"
+            },
+            {
+                "name": "Grillkäse",
+                "price": 4.0,
+                "emoji": "🧀"
+            },
+            {
+                "name": "Smash Burger",
+                "price": 6.0,
+                "emoji": "🍔"
+            },
+            {
+                "name": "Double Smash Burger",
+                "price": 8.0,
+                "emoji": "🇺🇸"
+            },
+            {
+                "name": "Veggie Smash Burger",
+                "price": 6.0,
+                "emoji": "🥬"
+            }
+        ]
+    }
+]

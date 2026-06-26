@@ -30,6 +30,12 @@ struct CheckoutView: View {
             } else {
                 PaymentButtons(
                     viewModel: viewModel,
+                    onCashPayment: {
+                        //viewModel.showCashOverlay = false
+                        logTransaction(paymentMethod: .cash)
+                        appState.clearCart()
+                        appState.navigationPath.removeLast()
+                    },
                     onCardPayment: {
                         sumUpService.requestCheckout(
                             total: viewModel.total,
