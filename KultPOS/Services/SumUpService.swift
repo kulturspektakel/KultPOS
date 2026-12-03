@@ -109,6 +109,9 @@ class SumUpService {
         // Skip the receipt screen on success — the POS handles its own flow.
         request.skipScreenOptions = .success
 
+        // Enable tip prompt on the card reader display when the hardware supports it.
+        request.tipOnCardReaderIfAvailable = true
+
         // Attach a unique foreign transaction ID for API retrieval.
         request.foreignTransactionID = "kultpos-\(ProcessInfo.processInfo.globallyUniqueString)"
 

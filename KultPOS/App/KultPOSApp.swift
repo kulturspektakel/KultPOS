@@ -8,6 +8,7 @@
 import SwiftUI
 import SwiftData
 import SumUpSDK
+import OSLog
 
 @main
 struct KultPOSApp: App {
@@ -17,7 +18,14 @@ struct KultPOSApp: App {
     init() {
         // Set up the SDK before anything reads its login state, so a session
         // restored from the Keychain is reported correctly on launch.
-        SumUpSDK.setup(affiliateKey: "REMOVED-AFFILIATE-KEY")
+        if let affiliateKey = AppSecrets.sumUpAffiliateKey {
+            SumUpSDK.setup(affiliateKey: affiliateKey)
+        } else {
+            Logger.sumUp.fault(
+                "SumUp affiliate key missing. Copy Config/Secrets.example.xcconfig to Config/Secrets.xcconfig."
+            )
+            assertionFailure("SumUp affiliate key missing. See Config/Secrets.example.xcconfig.")
+        }
         _sumUpService = State(initialValue: SumUpService())
     }
 

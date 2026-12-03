@@ -1,0 +1,15 @@
+//
+//  Base.xcconfig
+//  KultPOS
+//
+//  Shared build settings for the KultPOS target. Committed to the repository.
+//  Secrets live in `Secrets.xcconfig` (git-ignored), which is included below.
+//  See README / Secrets.example.xcconfig for setup instructions.
+//
+
+// Default: empty. Overridden by Secrets.xcconfig if present.
+SUMUP_AFFILIATE_KEY =
+
+// The trailing `?` makes the include optional, so the project still builds
+// without the file. The app then reports the missing key at launch.
+#include? "Secrets.xcconfig"

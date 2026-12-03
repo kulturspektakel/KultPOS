@@ -1,0 +1,15 @@
+{
+  "originHash" : "144e3478fd37ddeeda7d4bd662cd7f55ab5965c39b863a4354ccc903b5efb9ef",
+  "pins" : [
+    {
+      "identity" : "sumup-ios-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sumup/sumup-ios-sdk",
+      "state" : {
+        "revision" : "4205e17e77e3b8385d9ab7e799188ce75dd1423d",
+        "version" : "7.1.0"
+      }
+    }
+  ],
+  "version" : 3
+}
